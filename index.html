@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bello Canto — Pizzeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav__logo">Bello Canto</div>
+    <nav class="nav__links">
+      <a href="#menu">Menu</a>
+      <a href="#commande">Commander</a>
+      <a href="#infos">Nous trouver</a>
+      <a href="#commande" class="nav__cta">Commander</a>
+    </nav>
+    <button class="nav__burger" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__title">Bello Canto</h1>
+      <p class="hero__tagline">L'Italie dans chaque bouchée</p>
+      <a href="#menu" class="btn btn--primary">Voir le menu</a>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section class="histoire" id="histoire">
+    <div class="container">
+      <h2 class="section-title">Notre histoire</h2>
+      <p class="histoire__text">
+        Depuis notre ouverture, Bello Canto s'est imposée comme une adresse incontournable pour les amateurs de vraie pizza. Nos pizzas sont préparées avec des ingrédients frais, soigneusement sélectionnés, et cuites dans un four à pierre traditionnel.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <h2 class="section-title">Notre carte</h2>
+      <div class="menu__tabs">
+        <button class="menu__tab menu__tab--active" data-tab="creme">Les Crème Fraîche</button>
+        <button class="menu__tab" data-tab="speciales">Les Spéciales</button>
+      </div>
+      <div class="menu__grid" id="menu-grid">
+        <!-- injecté par script.js -->
+      </div>
+      <div class="menu__supplements">
+        <h3>Suppléments à la carte</h3>
+        <p>Renseignez-vous auprès de notre équipe pour les suppléments disponibles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDE -->
+  <section class="commande" id="commande">
+    <div class="container commande__inner">
+      <div class="panier" id="panier">
+        <h2 class="section-title">Mon panier</h2>
+        <ul class="panier__liste" id="panier-liste">
+          <!-- injecté par script.js -->
+        </ul>
+        <div class="panier__total">
+          Total : <strong id="panier-total">0 €</strong>
+        </div>
+      </div>
+      <div class="commande__form-wrap">
+        <h2 class="section-title">Commander</h2>
+        <form class="commande__form" id="commande-form" novalidate>
+          <label for="nom">Prénom *</label>
+          <input type="text" id="nom" name="nom" required placeholder="Votre prénom" />
+
+          <label for="tel">Téléphone *</label>
+          <input type="tel" id="tel" name="tel" required placeholder="06 00 00 00 00" />
+
+          <label for="mode">Mode *</label>
+          <select id="mode" name="mode" required>
+            <option value="retrait">Retrait sur place</option>
+            <option value="livraison">Livraison</option>
+          </select>
+
+          <label for="heure">Heure souhaitée *</label>
+          <input type="time" id="heure" name="heure" required />
+
+          <label for="commentaire">Commentaire</label>
+          <textarea id="commentaire" name="commentaire" rows="3" placeholder="Allergies, demandes spéciales..."></textarea>
+
+          <button type="submit" class="btn btn--primary btn--full">
+            Confirmer via WhatsApp
+          </button>
+          <p class="commande__note">Vous serez redirigé vers WhatsApp pour finaliser votre commande.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS -->
+  <section class="infos" id="infos">
+    <div class="container infos__inner">
+      <div class="infos__coordonnees">
+        <h2 class="section-title">Nous trouver</h2>
+        <p>📍 <strong>Adresse :</strong> À compléter</p>
+        <p>📞 <strong>Téléphone :</strong> À compléter</p>
+        <p>✉️ <strong>Email :</strong> À compléter</p>
+        <h3>Horaires</h3>
+        <table class="horaires">
+          <tr><td>Lundi – Vendredi</td><td>11h30 – 14h &nbsp;|&nbsp; 18h – 22h</td></tr>
+          <tr><td>Samedi</td><td>11h30 – 22h30</td></tr>
+          <tr><td>Dimanche</td><td>12h – 21h</td></tr>
+        </table>
+      </div>
+      <div class="infos__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d0!3d0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zQWRyZXNzZQ!5e0!3m2!1sfr!2sfr!4v0"
+          width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"
+          title="Carte Bello Canto">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026 Bello Canto. Tous droits réservés.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
