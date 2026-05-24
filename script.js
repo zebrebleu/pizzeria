@@ -1,25 +1,54 @@
 // ===== CONFIG =====
-const WHATSAPP_NUMBER = '33600000000'; // Remplacer par le numéro réel (sans + ni espaces)
+const WHATSAPP_NUMBER = '33490340912';
 
 // ===== DONNÉES MENU =====
+// Base tomate pour toutes les catégories sauf crème fraîche
 const MENU = {
+  classiques: [
+    { id: 'turinoise',    nom: 'Turinoise',    desc: 'Emmental, jambon',                              prix: 11 },
+    { id: 'parmesane',    nom: 'Parmesane',    desc: 'Emmental, jambon, parmesan',                    prix: 11.5 },
+    { id: 'royale',       nom: 'Royale',       desc: 'Emmental, jambon, champignons',                 prix: 11.5 },
+    { id: 'venitienne',   nom: 'Vénitienne',   desc: 'Emmental, jambon, champignons, mozzarella',     prix: 12.5 },
+    { id: 'geronimo',     nom: 'Geronimo',     desc: 'Emmental, jambon, mozzarella',                  prix: 11.5 },
+    { id: 'livournaise',  nom: 'Livournaise',  desc: 'Emmental, jambon, champignons, oeuf',           prix: 12.5 },
+    { id: 'pisienne',     nom: 'Pisienne',     desc: 'Emmental, lardons, champignons, oeuf',          prix: 12.5 },
+    { id: 'colysee',      nom: 'Colysée',      desc: 'Emmental, jambon, chorizo, roquefort',          prix: 12.5 },
+    { id: 'chorizo',      nom: 'Chorizo',      desc: 'Emmental, chorizo',                             prix: 11 },
+    { id: 'ankara',       nom: 'Ankara',       desc: 'Emmental, viande kébab, oignons',               prix: 12.5 },
+  ],
+  fromageres: [
+    { id: 'fromage',        nom: 'Fromage',        desc: 'Emmental',                                              prix: 10 },
+    { id: 'margarita',      nom: 'Margarita',      desc: 'Mozzarella',                                            prix: 10.5 },
+    { id: 'quatre-fromages',nom: 'Quatre fromages',desc: 'Emmental, mozzarella, chèvre, roquefort',               prix: 12.5 },
+    { id: 'fromagere',      nom: 'Fromagère',      desc: 'Emmental, mozzarella, chèvre, roquefort, reblochon, parmesan', prix: 14.5 },
+  ],
+  vegetariennes: [
+    { id: 'gitane',        nom: 'Gitane',        desc: 'Emmental, aubergines, ail, persil',                                                prix: 11.5 },
+    { id: 'palerme',       nom: 'Palerme',       desc: 'Emmental, aubergines, chèvre, basilic',                                            prix: 12.5 },
+    { id: 'vegetarienne',  nom: 'Végétarienne',  desc: 'Emmental, champignons, aubergines, poivrons, oignons, tomates cerises, courgettes', prix: 14.5 },
+    { id: 'burrata',       nom: 'Burrata',       desc: 'Mozzarella, tomates cerises, burrata, pesto, roquette, vinaigre balsamique, huile d\'olive, basilic', prix: 14 },
+  ],
   creme: [
-    { id: 'chevre-mel',   nom: 'Chèvre Mel',   desc: 'Emmental, miel, chèvre',                              prix: 12 },
-    { id: 'gorgonzola',   nom: 'Gorgonzola',   desc: 'Mozzarella, bacon, gorgonzola',                       prix: 17 },
-    { id: 'parmentiere',  nom: 'Parmentière',  desc: 'Jambon, champignons, chèvre, pommes de terre, oignons', prix: null },
-    { id: 'miaci',        nom: 'Miaci',         desc: 'À compléter',                                         prix: null },
-    { id: 'torrefiee',    nom: 'Torréfiée',    desc: 'Emmental, épices',                                    prix: null },
-    { id: 'sauvagee',     nom: 'Sauvagée',     desc: 'À compléter',                                         prix: null },
-    { id: 'vaitiane',     nom: 'Vaitiane',      desc: 'Pommes de terre',                                     prix: null },
-    { id: 'indiana',      nom: "L'Indiana",     desc: 'Mozzarella, oignons, poulet curry',                   prix: null },
+    { id: 'chevre-miel',  nom: 'Chèvre Miel',  desc: 'Emmental, mozzarella, chèvre, miel',                         prix: 12.5 },
+    { id: 'gorgonzola',   nom: 'Gorgonzola',   desc: 'Mozzarella, brousse, gorgonzola, jambon cru, noix',          prix: 13 },
+    { id: 'ludo',         nom: 'Ludo',         desc: 'Emmental, jambon, champignons, chèvre',                       prix: 12.5 },
+    { id: 'parmentiere',  nom: 'Parmentière',  desc: 'Emmental, boeuf haché, pommes de terre, oignons',            prix: 12.5 },
+    { id: 'minot',        nom: 'Minot',        desc: 'Emmental, viande kébab, pommes de terre, reblochon',         prix: 12 },
+    { id: 'tartiflette',  nom: 'Tartiflette',  desc: 'Emmental, lardons, oignons, reblochon',                      prix: 12.5 },
+    { id: 'savoyarde',    nom: 'Savoyarde',    desc: 'Emmental, lardons, pommes de terre, reblochon',              prix: 12 },
+    { id: 'vaticane',     nom: 'Vaticane',     desc: 'Emmental, saumon, zeste de citron, ail, ciboulette',         prix: 14.5 },
+    { id: 'indiana',      nom: "L'Indiana",    desc: 'Mozzarella, oignons, poulet curry, pommes de terre, sauce indienne', prix: 14 },
   ],
   speciales: [
-    { id: 'georgique',   nom: 'Georgique',     desc: 'Base tomate, emmental',            prix: 10 },
-    { id: 'montagnarde', nom: 'Montagnarde',   desc: 'Raclette',                         prix: 15 },
-    { id: 'italienne',   nom: 'Italienne',     desc: 'Parmesan',                         prix: 13 },
-    { id: 'bello-canto', nom: 'Bello Canto',  desc: 'Mozzarella, basilic, cheddar',     prix: null },
-    { id: 'lanza',       nom: 'Lanza',         desc: 'Tomates cerises, oignons, saumon', prix: null },
-    { id: 'anchoa',      nom: 'Anchoa',        desc: 'Anchois',                          prix: null },
+    { id: 'grecque',      nom: 'Grecque',      desc: 'Emmental, boeuf haché, aubergines',                                          prix: 12.5 },
+    { id: 'montagnarde',  nom: 'Montagnarde',  desc: 'Emmental, raclette, pommes de terre, jambon cru',                            prix: 13.5 },
+    { id: 'italienne',    nom: 'Italienne',    desc: 'Emmental, lardons, ravioles, parmesan',                                      prix: 13.5 },
+    { id: 'burger',       nom: 'Burger',       desc: 'Mozzarella, boeuf haché, cheddar, oignons, pickles, tomates cerises, sauce burger', prix: 14 },
+    { id: 'bello-canto',  nom: 'Bello Canto',  desc: 'Emmental, pepperoni, boeuf haché, mozzarella',                              prix: 13.5 },
+    { id: 'lonzo',        nom: 'Lonzo',        desc: 'Mozzarella, tomates cerises, roquette, lonzo, vinaigre balsamique, parmesan', prix: 14 },
+  ],
+  anchois: [
+    { id: 'anchois', nom: 'Anchois', desc: 'Anchois, câpres, origan', prix: 11.5 },
   ],
 };
 
@@ -27,8 +56,8 @@ const MENU = {
 // Structure : { [pizzaId]: { pizza: {id,nom,desc,prix}, qty: number } }
 const panier = {};
 
-function ajouterAuPanier(pizzaId) {
-  const pizza = [...MENU.creme, ...MENU.speciales].find(p => p.id === pizzaId);
+function ajouterAuPanier(pizzaId, btn) {
+  const pizza = Object.values(MENU).flat().find(p => p.id === pizzaId);
   if (!pizza) return;
   if (panier[pizzaId]) {
     panier[pizzaId].qty += 1;
@@ -36,6 +65,10 @@ function ajouterAuPanier(pizzaId) {
     panier[pizzaId] = { pizza, qty: 1 };
   }
   renderPanier();
+  if (btn) {
+    btn.classList.add('added', 'pop');
+    setTimeout(() => { btn.classList.remove('added', 'pop'); }, 900);
+  }
 }
 
 function modifierQty(pizzaId, delta) {
@@ -84,7 +117,7 @@ function renderMenu(categorie) {
       <div class="pizza-card__desc">${pizza.desc}</div>
       <div class="pizza-card__footer">
         <span class="pizza-card__prix">${pizza.prix !== null ? pizza.prix + ' €' : 'Nous consulter'}</span>
-        <button class="btn btn--outline pizza-card__btn" onclick="ajouterAuPanier('${pizza.id}')">+ Ajouter</button>
+        <button class="btn btn--outline pizza-card__btn" onclick="ajouterAuPanier('${pizza.id}', this)">+ Ajouter</button>
       </div>
     </div>`).join('');
 }
@@ -99,7 +132,7 @@ function initTabs() {
       renderMenu(tab.dataset.tab);
     });
   });
-  renderMenu('creme'); // tab par défaut
+  renderMenu('classiques'); // tab par défaut
 }
 
 // ===== FORMULAIRE WHATSAPP =====
