@@ -1,5 +1,0 @@
-;/*FB_PKG_DELIM*/
-
-__d("CometVideoToolsLoggingContext",["react"],(function(t,n,r,o,a,i,l){"use strict";var e,s=e||(e=o("react")),u=s.createContext({composerEntryPoint:null,dialogMode:null});l.default=u}),98);
-__d("PrivacyBaseState",[],(function(t,n,r,o,a,i){var e=Object.freeze({EVERYONE:"everyone",FRIENDS:"friends",FRIENDS_OF_FRIENDS:"friends_of_friends",SELF:"self"});i.default=e}),66);
-__d("isReelsRemixable",["PrivacyBaseState","getGraphQLEnumSafe"],(function(t,n,r,o,a,i,l){"use strict";function e(e){return s(e)&&u(e)}function s(e){return(e==null?void 0:e.isReelsRemixableByViewer)===!0}function u(e){return(e==null?void 0:e.isReelsRemixSettingEditable)===!0}function c(e){return(e==null?void 0:e.base_state)===r("getGraphQLEnumSafe")(r("PrivacyBaseState"),"everyone")}l.isReelsRemixable=e,l.isReelsRemixableByViewer=s,l.isReelsRemixSettingEditable=u,l.isReelsRemixEnabledForPrivacy=c}),98);
